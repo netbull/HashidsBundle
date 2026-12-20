@@ -1,3 +1,9 @@
+# [7.1.0](https://github.com/netbull/HashidsBundle/compare/v7.0.3...v7.1.0) (2026-12-20)
+
+### Features
+
+* strict mode for #[HashId] ([79342a2](https://github.com/netbull/HashidsBundle/commit/79342a2e0d34437408f2e5be125a2c0f10474c6c))
+
 ## [7.0.3](https://github.com/netbull/HashidsBundle/compare/v7.0.2...v7.0.3) (2025-11-21)
 
 
