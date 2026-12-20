@@ -57,4 +57,33 @@ class AppKernel extends Kernel
 ```
 
 ### Step 3: Configuration
-###ToDo..
+
+```yaml
+# config/packages/netbull_hashids.yaml
+netbull_hashids:
+    salt: '%env(HASHIDS_SALT)%'   # default: %kernel.secret%
+    min_hash_length: 20           # default: 0
+    alphabet: 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890'
+    strict: false                 # default
+```
+
+The bundle gives the `Hashids\Hashids` service, the Twig filters `hashid_encode` and
+`hashid_decode`, and the `#[HashId]` attribute for controller arguments:
+
+```php
+use NetBull\HashidsBundle\Attribute\HashId;
+
+// /user/{hash}
+public function userAction(#[HashId] ?int $hash): Response
+```
+
+The argument gets the id the hash stands for. A hash that cannot be decoded gives `null` to a
+nullable argument and "not found" (404) to any other.
+
+A value shorter than `min_hash_length` is no hash. What happens to it is `strict`:
+
+- `false` (default): the value goes to the argument as it is. A plain id in the address is
+  taken for the id, and an argument typed `int|string|null` can receive a word such as `new`.
+  A word for an argument typed `?int` is a type error.
+- `true`: the value is answered like a hash that cannot be decoded, `null` or 404. Nothing but
+  a hash is ever taken for an id.

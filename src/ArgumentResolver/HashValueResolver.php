@@ -14,10 +14,12 @@ final class HashValueResolver implements ValueResolverInterface
     /**
      * @param Hashids|null $hashids
      * @param int $minHashLength
+     * @param bool $strict
      */
     public function __construct(
         private ?Hashids $hashids = null,
-        private int $minHashLength = 0
+        private int $minHashLength = 0,
+        private bool $strict = false
     ) {
     }
 
@@ -34,11 +36,20 @@ final class HashValueResolver implements ValueResolverInterface
 
         $options = $options[0];
 
-        if ($options->disabled || !($hash = $this->getHash($request, $options, $argument)) || strlen($hash) < $this->minHashLength) {
+        if ($options->disabled || !($hash = $this->getHash($request, $options, $argument))) {
             return [];
         }
 
-        if ($decoded = $this->hashids->decode($hash)) {
+        // A value shorter than a hash is left to the other resolvers, which hand it to the
+        // argument as it is: a plain id, or a word a route gives a meaning of its own. With
+        // "strict" it is answered like a hash that cannot be decoded instead, so that nothing
+        // but a hash is ever taken for an id.
+        $isTooShort = is_string($hash) && strlen($hash) < $this->minHashLength;
+        if ($isTooShort && !$this->strict) {
+            return [];
+        }
+
+        if (!$isTooShort && $decoded = $this->hashids->decode($hash)) {
             return $decoded;
         }
 
