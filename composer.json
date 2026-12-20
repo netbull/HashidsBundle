@@ -19,6 +19,9 @@
         "symfony/orm-pack": "2.*",
         "twig/twig": "3.*"
     },
+    "suggest": {
+        "symfony/form": "For HashToIdTransformer, which turns the hashes in a submitted form into ids"
+    },
     "autoload": {
         "psr-4": {
             "NetBull\\HashidsBundle\\": "src/"

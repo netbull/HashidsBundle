@@ -1,0 +1,3 @@
+services:
+    NetBull\HashidsBundle\Form\DataTransformer\HashToIdTransformer:
+        arguments: [ '@Hashids\Hashids', '%netbull_hashids.strict%' ]

@@ -7,6 +7,7 @@ use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Loader;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\Form\DataTransformerInterface;
 
 class NetBullHashidsExtension extends Extension
 {
@@ -30,6 +31,11 @@ class NetBullHashidsExtension extends Extension
         }
 
         $loader->load('services.yaml');
+
+        // The form transformer is a service only where Symfony's forms are installed.
+        if (interface_exists(DataTransformerInterface::class)) {
+            $loader->load('form.yaml');
+        }
     }
 
     /**

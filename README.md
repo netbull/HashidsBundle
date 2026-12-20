@@ -87,3 +87,34 @@ A value shorter than `min_hash_length` is no hash. What happens to it is `strict
   A word for an argument typed `?int` is a type error.
 - `true`: the value is answered like a hash that cannot be decoded, `null` or 404. Nothing but
   a hash is ever taken for an id.
+
+### Hashes in forms
+
+Where `symfony/form` is installed, the bundle also gives the service `HashToIdTransformer`, for
+a form field that holds a hash. The form shows the hash of an id, and a submitted hash comes
+back as the id. A list or a collection is taken item by item.
+
+```php
+use NetBull\HashidsBundle\Form\DataTransformer\HashToIdTransformer;
+
+class TransferType extends AbstractType
+{
+    public function __construct(private readonly HashToIdTransformer $hashToId)
+    {
+    }
+
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder->add('driver', TextType::class);
+        $builder->get('driver')->addViewTransformer($this->hashToId);
+    }
+}
+```
+
+A submitted value that is not a hash follows `strict` as well:
+
+- `false` (default): the value is handed on as it is, so a plain id passes.
+- `true`: the field is invalid.
+
+`ReactSelectType` of `netbull/core-bundle` uses this transformer for the `{ value, label }`
+options of a select.
