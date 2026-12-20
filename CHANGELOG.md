@@ -1,3 +1,9 @@
+# [7.2.0](https://github.com/netbull/HashidsBundle/compare/v7.1.0...v7.2.0) (2026-12-20)
+
+### Features
+
+* HashToIdTransformer, for hashes in forms ([5f03b1d](https://github.com/netbull/HashidsBundle/commit/5f03b1d4ee6b2ea510076261ff8b6b3869de4fc4))
+
 # [7.1.0](https://github.com/netbull/HashidsBundle/compare/v7.0.3...v7.1.0) (2026-12-20)
 
 ### Features
